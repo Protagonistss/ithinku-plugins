@@ -9,78 +9,73 @@
   "plugins": [
     {
       "name": "code-review",
-      "description": "专业的代码审查插件，提供全面的代码质量分析、安全检查和性能优化建议",
       "source": "./plugins/code-review",
+      "description": "审查代码里的缺陷、安全和性能问题并给出报告。先读代码再下结论，只报告能走通的问题，不打分，不修改代码。",
       "version": "0.0.1",
-      "keywords": ["code-review", "code-quality", "security", "performance", "best-practices"],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/code-review",
+      "keywords": ["code-review", "code-quality", "security", "performance", "best-practices"]
     },
     {
       "name": "react-coder",
-      "description": "专业的React代码生成工具，提供组件生成、代码优化和最佳实践建议",
       "source": "./plugins/react-coder",
+      "description": "专业的 React 代码生成工具，提供组件生成、代码优化和最佳实践建议",
       "version": "0.0.1",
-      "keywords": ["react", "code-generation", "best-practices", "hooks"],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/react-coder",
+      "keywords": ["react", "code-generation", "best-practices", "hooks"]
     },
     {
       "name": "vue-coder",
-      "description": "专业的Vue代码生成工具，提供Vue2/3双版本支持，包含组件生成、代码优化和最佳实践建议",
       "source": "./plugins/vue-coder",
+      "description": "专业的 Vue 代码生成工具，提供 Vue 2/3 双版本支持，包含组件生成、代码优化和最佳实践建议",
       "version": "0.0.1",
-      "keywords": ["vue", "vue2", "vue3", "composition-api", "options-api", "best-practices"],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/vue-coder",
+      "keywords": ["vue", "vue2", "vue3", "composition-api", "options-api", "best-practices"]
     },
     {
       "name": "git-tools",
-      "description": "智能Git工具集，提供自动化提交、分支管理和Git工作流优化",
       "source": "./plugins/git-tools",
+      "description": "按仓库现有分支和提交格式处理 Git 操作。用户没明确要求时不提交、不推送、不重写历史。",
       "version": "0.0.1",
-      "keywords": ["git", "version-control", "tools", "commit", "branch", "workflow", "提交", "推送", "拉取", "合并", "克隆", "暂存", "回滚", "撤销", "标签", "版本", "checkout", "merge", "rebase", "stash", "reset", "revert", "cherry-pick", "fetch", "diff", "log", "status", "push", "pull", "add"],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/git-tools",
+      "keywords": ["git", "commit", "branch", "workflow", "提交", "分支"]
     },
     {
       "name": "test-generator",
-      "description": "专业的单元测试生成工具，支持多种编程语言和测试框架，能够智能分析代码并生成高质量的测试用例",
       "source": "./plugins/test-generator",
+      "description": "生成单元测试、Mock 和测试数据，分析覆盖率并补用例。框架和写法跟项目已有的测试，只改测试代码，写完要跑。",
       "version": "0.0.1",
-      "keywords": ["testing", "unit-test", "code-generation", "jest", "vitest", "pytest", "junit", "mock", "coverage"],
-      "category": "testing"
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/test-generator",
+      "keywords": ["testing", "unit-test", "code-generation", "jest", "vitest", "pytest", "junit", "mock", "coverage"]
     },
     {
       "name": "code-polisher",
-      "description": "在完全保留所有功能的前提下，对代码进行简化与优化，提升清晰度、一致性和可维护性",
       "source": "./plugins/code-polisher",
+      "description": "在行为不变的前提下简化和整理刚写出来的代码。规范跟项目自己的配置，不顺手改逻辑，不修 bug，不删文件。",
       "version": "0.0.1",
-      "keywords": ["code-quality", "refactoring", "formatting", "best-practices", "optimization", "代码打磨", "代码优化", "格式化"],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/code-polisher",
+      "keywords": ["code-quality", "refactoring", "readability", "代码打磨", "代码润色"]
     },
     {
       "name": "ui-design",
-      "description": "拒绝平庸。专注于生成具有独特审美、Bold Direction 和生产级质量的前端界面",
-      "author": {
-        "name": "huangshan",
-        "email": "protagonisths@gmail.com"
-      },
       "source": "./plugins/ui-design",
-      "category": "development",
-      "homepage": "https://github.com/Protagonistss/claude-plugins/tree/main/plugins/ui-design"
-    },
-    {
-      "name": "code-cleanup",
-      "description": "多语言与跨平台项目代码清理插件，智能识别未引用模块、死代码与历史备份并生成安全候选方案",
-      "source": "./plugins/code-cleanup",
+      "description": "做出有完成度的产品界面：统一的间距、字号、颜色和状态。已有设计系统时沿用，用户没点名风格时不套用流行皮肤",
       "version": "0.0.1",
-      "keywords": [
-        "code-cleanup",
-        "dead-code",
-        "unused-modules",
-        "js", "ts", "python", "go", "java", "php", "ruby", "rust", "cpp",
-        "代码清理",
-        "死代码",
-        "模块分析"
-      ],
-      "category": "development-tools"
+      "category": "development-tools",
+      "license": "MIT",
+      "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/ui-design",
+      "keywords": ["ui", "design", "design-system", "accessibility", "a11y", "css"]
     }
   ]
 }

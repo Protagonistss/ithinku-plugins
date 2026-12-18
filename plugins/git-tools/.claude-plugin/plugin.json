@@ -1,11 +1,12 @@
 {
   "name": "git-tools",
   "version": "0.0.1",
-  "description": "智能Git工具集，提供自动化提交、分支管理和Git工作流优化",
+  "description": "按仓库现有分支和提交格式处理 Git 操作。用户没明确要求时不提交、不推送、不重写历史。",
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"
   },
   "license": "MIT",
-  "keywords": ["git", "version-control", "tools", "commit", "branch", "workflow", "提交", "推送", "拉取", "合并", "克隆", "暂存", "回滚", "撤销", "标签", "版本", "checkout", "merge", "rebase", "stash", "reset", "revert", "cherry-pick", "fetch", "diff", "log", "status", "push", "pull", "add"]
+  "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/git-tools",
+  "keywords": ["git", "commit", "branch", "workflow", "提交", "分支"]
 }

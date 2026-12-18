@@ -1,11 +1,12 @@
 {
   "name": "code-review",
   "version": "0.0.1",
-  "description": "专业的代码审查插件，提供全面的代码质量分析、安全检查和性能优化建议",
+  "description": "审查代码里的缺陷、安全和性能问题并给出报告。先读代码再下结论，只报告能走通的问题，不打分，不修改代码。",
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/code-review",
+  "keywords": ["code-review", "code-quality", "security", "performance", "best-practices"]
 }
-  

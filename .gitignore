@@ -6,24 +6,33 @@ yarn-error.log*
 package-lock.json
 yarn.lock
 
-# 构建产物
-dist/
-build/
+# 构建产物（只忽略根目录下的，技能目录可能叫 build）
+/dist/
+/build/
 *.log
 
 # 环境变量和敏感信息
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.*.example
 *.key
 *.pem
 config.local.*
 
 # API Keys 和 Tokens
-**/secrets/
-**/*secret*
-**/*token*
-**/*apikey*
+# 按文件名匹配专门存放密钥的文件。不要写成 **/*token* 这种模式，它会连 design-tokens、token-refresh 这类技能目录一起忽略
+/secrets/
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.txt
+credentials.json
+credentials.yaml
+credentials.yml
+*-credentials.json
+service-account*.json
+token.txt
 
 # IDE 和编辑器
 .vscode/
@@ -37,11 +46,11 @@ config.local.*
 *.tmp
 *.temp
 .cache/
-tmp/
+/tmp/
 
-# 测试覆盖率
-coverage/
-.nyc_output/
+# 测试覆盖率（只忽略根目录下的，技能目录可能叫 coverage）
+/coverage/
+/.nyc_output/
 
 # 操作系统文件
 Thumbs.db
@@ -50,6 +59,6 @@ desktop.ini
 # 本地配置
 *.local.json
 *.local.md
-local/
-.skill-workspace/
+/local/
 
+.skill-workspace/

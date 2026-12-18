@@ -1,0 +1,18 @@
+# 推送和提 PR 时运行 scripts/validate-plugins.mjs，
+# 检查 marketplace.json、plugin.json、README 和技能引用是否一致
+name: Validate
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-plugins.mjs

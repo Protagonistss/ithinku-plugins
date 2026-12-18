@@ -1,49 +1,27 @@
-<h1 align="center">✨ Test Generator Plugin</h1>
+<h1 align="center">Test Generator</h1>
 
 <p align="center">
-  <strong>专业的单元测试自动化专家，智能分析代码逻辑并生成高覆盖率的测试用例</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Plugin-Claude_Code-blueviolet.svg" alt="Claude Code Plugin">
-  <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Status">
+  <strong>框架、目录和写法跟项目已有的测试。只改测试代码，写完要跑。</strong>
 </p>
 
 ---
 
-## 🚀 核心特性
+## 技能
 
-### 🎯 自动化生产力
-- **智能架构分析**：深度解析函数调用链、类继承关系及模块依赖，生成结构化的测试套件。
-- **全自动 Mock**：精准识别网络请求、数据库操作及第三方库，自动生成语义化的 Mock 数据与 Stub 桩函数。
-- **覆盖率驱动**：智能扫描未触达的代码路径，自动补全条件分支与异常处理的测试场景。
+| 模块 | 做什么 |
+|------|--------|
+| **[Test Generation](./skills/test-generation/SKILL.md)** | 为函数、类、组件和接口写用例。一个用例验证一个行为，断言要具体。 |
+| **[Mock Generation](./skills/mock-generation/SKILL.md)** | 只 Mock 进程外的边界。返回值照真实结构，每个用例独立一份数据。 |
+| **[Coverage Analysis](./skills/coverage-analysis/SKILL.md)** | 跑项目已有的覆盖率工具，把未覆盖的分支分类，再补上有意义的用例。 |
 
-### 🔍 工业级深度
-- **边界值探测**：自动针对 `null`, `undefined`, 空集合及数值极限等边界条件设计用例。
-- **异步逻辑支持**：完美处理 Promise, async/await 及定时器等异步场景的测试同步。
-- **数据驱动测试**：支持生成符合业务逻辑的伪造数据（Faker 数据），确保测试贴近真实场景。
+## 命令
 
-## 🛠️ 包含技能 (Skills)
+| 命令 | 做什么 |
+|------|--------|
+| `/test-generator:test` | 为指定代码生成测试。命令后面可以写框架、输出位置和用例侧重。 |
+| `/test-generator:mock` | 只生成 Mock 和测试数据，不写用例。 |
+| `/test-generator:coverage` | 跑覆盖率并补用例。命令后面写范围和阈值。 |
 
-| 技能 | 核心能力 |
-|------|----------|
-| **[Test Gen](./skills/test-generation/SKILL.md)** | 基础用例生成、异步逻辑测试、多框架适配 |
-| **[Mock Gen](./skills/mock-generation/SKILL.md)** | API 模拟、第三方模块 Mock、依赖注入替换 |
-| **[Assertion](./skills/assertion-helper/SKILL.md)** | 语义化断言建议、复杂对象深度对比 |
+## 代理
 
-## 📖 快速指令
-
-在 Claude Code 终端中输入以下指令即可快速开启测试之旅：
-
-| 常用命令 | 描述 | 示例 |
-|------|------|------|
-| `/test` | 为指定文件生成单元测试 | `/test src/utils/auth.ts` |
-| `/mock` | 仅生成 Mock 数据或工厂函数 | `/mock src/api/user.ts` |
-| `/coverage` | 分析覆盖率并补充缺失用例 | `/coverage src/core/engine.js` |
-
-## 📦 支持框架
-
-- **JavaScript / TS**：Jest, Vitest, Mocha, Jasmine
-- **Python**：Pytest, Unittest
-- **Java**：JUnit 5, TestNG
-- **Go**：Testing (Built-in), Ginkgo
+`@test-expert` 回答测试相关的问题，或对已有的测试给出改进建议。规则用上面的技能。
