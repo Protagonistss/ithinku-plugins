@@ -2,7 +2,7 @@
 name: react-best-practices
 description: >-
   编写或修改 React 组件、Hooks、状态和数据请求时使用。
-  用户提到 React、Hooks、useEffect、useState、组件重构时使用。
+  用户提到 React、Hooks、useEffect、useState，或重构 React 组件时使用。
   已有技术栈和组件写法时沿用，不要另起一套。
 ---
 
