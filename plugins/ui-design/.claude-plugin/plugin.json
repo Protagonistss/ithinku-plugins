@@ -5,5 +5,8 @@
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Protagonistss/ithinku-plugins/tree/main/plugins/ui-design",
+  "keywords": ["ui", "design", "design-system", "accessibility", "a11y", "css"]
 }
