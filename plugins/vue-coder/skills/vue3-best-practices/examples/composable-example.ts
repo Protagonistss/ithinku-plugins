@@ -1,13 +1,13 @@
 /**
  * 示例 Composable: usePagination
- * 通用分页逻辑封装
+ * 通用分页逻辑封装。total 可以是数字、ref 或 getter。
  */
-import { ref, computed, watch, type Ref } from 'vue'
+import { computed, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 
 interface PaginationOptions {
   initialPage?: number
   initialPageSize?: number
-  total?: Ref<number> | number
+  total?: MaybeRefOrGetter<number>
 }
 
 interface PaginationReturn {
@@ -31,42 +31,42 @@ export function usePagination(options: PaginationOptions = {}): PaginationReturn
 
   const currentPage = ref(initialPage)
   const pageSize = ref(initialPageSize)
-  
-  // 统一处理 total 为数字或 Ref
-  const totalValue = computed(() => 
-    typeof total === 'number' ? total : total.value
-  )
 
-  const totalPages = computed(() => 
+  // toValue 同时接受普通值、ref 和 getter
+  const totalValue = computed(() => toValue(total) ?? 0)
+
+  const totalPages = computed(() =>
     Math.max(1, Math.ceil(totalValue.value / pageSize.value))
   )
 
   const hasNext = computed(() => currentPage.value < totalPages.value)
   const hasPrev = computed(() => currentPage.value > 1)
 
+  function clampPage(page: number) {
+    return Math.max(1, Math.min(page, totalPages.value))
+  }
+
   function next() {
     if (hasNext.value) {
-      currentPage.value++
+      currentPage.value += 1
     }
   }
 
   function prev() {
     if (hasPrev.value) {
-      currentPage.value--
+      currentPage.value -= 1
     }
   }
 
   function goTo(page: number) {
-    // 夹逼到有效范围
-    const validPage = Math.max(1, Math.min(page, totalPages.value))
-    currentPage.value = validPage
+    currentPage.value = clampPage(page)
   }
 
   function reset() {
-    currentPage.value = initialPage
+    currentPage.value = clampPage(initialPage)
   }
 
-  // 当总页数变化时，确保当前页不超出范围
+  // 总页数变少时，把当前页收回到有效范围
   watch(totalPages, (newTotal) => {
     if (currentPage.value > newTotal) {
       currentPage.value = newTotal

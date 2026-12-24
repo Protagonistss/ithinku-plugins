@@ -1,14 +1,16 @@
 ---
 name: vue3-best-practices
 description: >-
-  使用 Vue 3 编写或修改组件、Composable、Pinia store 时使用。
-  用户提到 Vue 3、Composition API、script setup、Pinia、defineProps、defineEmits、defineModel、Composable 时使用。
-  Vue 2 项目用 vue2-best-practices。
+  使用 Vue 3 编写或修改组件、Composable 或现有状态库时使用。
+  用户提到 Vue 3、Composition API、script setup、Pinia、Vuex、defineProps、defineEmits、defineModel、Composable 时使用。
+  Vue 2 项目用 vue2-best-practices。沿用项目已有写法和依赖，不新装库。
 ---
 
 # Vue 3
 
 Vue 3 项目。Vue 2 用 `vue2-best-practices`。`defineModel`、`defineOptions`、`defineSlots` 不要写进 Vue 2.6，也不要写进 Vue 2.7。
+
+依赖里没有的库不要新装。项目还在用 Vuex、Vue Router 或现有请求方式时，不要改成 Pinia、另一套路由或新的请求库。
 
 ## 目录
 
@@ -126,9 +128,11 @@ const attrs = useAttrs()
 
 分页示例见 `examples/composable-example.ts`。
 
-## Pinia
+## 状态库
 
-优先 Setup Store，和组件一样用 `ref` / `computed` / 函数。状态保持扁平，getter 用 `computed`，异步放在函数里。
+先看项目已经在用什么。已经用 Vuex 时继续用 Vuex，不要迁到 Pinia。已经用 Pinia 时跟现有 store 写法。项目还没有状态库、用户也没要求新增时，不要为了这个技能引入 Pinia。
+
+项目已经用 Pinia 时，优先 Setup Store，和组件一样用 `ref` / `computed` / 函数。状态保持扁平，getter 用 `computed`，异步放在函数里。
 
 ```typescript
 export const useUserStore = defineStore('user', () => {
@@ -145,9 +149,11 @@ export const useUserStore = defineStore('user', () => {
 
 更完整的示例见 `examples/store-example.ts`。落文件时跟仓库已有的 store 目录，不要照搬示例文件名。
 
-## 从 Options API 迁移
+## Options API
 
-新组件不要再写 Options API。改旧组件时整份换掉，不要在同一个组件里两套状态各写一半。用户没有要求迁移时，不要改 Vue 2 文件。
+项目里已有的 Options API 组件，用户没要求迁移时保持原样。新组件跟仓库现有写法：仓库普遍用 `<script setup>` 时用它，普遍用 Options API 时继续用 Options API。不要在同一个组件里两套状态各写一半。用户没有要求迁移时，不要改 Vue 2 文件。
+
+用户要求迁移时，按下表整份换掉：
 
 | Options API | Composition API |
 |---|---|

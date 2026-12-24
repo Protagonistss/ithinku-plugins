@@ -1,6 +1,6 @@
 {
   "name": "test-generator",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "生成单元测试、Mock 和测试数据，分析覆盖率并补用例。框架和写法跟项目已有的测试，只改测试代码，写完要跑。",
   "author": {
     "name": "huangshan",

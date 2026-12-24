@@ -1,6 +1,6 @@
 {
   "name": "git-tools",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "按仓库现有分支和提交格式处理 Git 操作。用户没明确要求时不提交、不推送、不重写历史。",
   "author": {
     "name": "huangshan",

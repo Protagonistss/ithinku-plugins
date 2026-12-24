@@ -1,6 +1,6 @@
 {
   "name": "code-polisher",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "在行为不变的前提下简化和整理刚写出来的代码。规范跟项目自己的配置，不顺手改逻辑，不修 bug，不删文件。",
   "author": {
     "name": "huangshan",

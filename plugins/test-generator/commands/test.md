@@ -3,6 +3,7 @@ name: test
 description: 用户明确要求为指定代码生成测试时执行。框架和写法跟项目已有的测试。只改测试代码，不改被测代码。
 skills:
   - test-generation
+  - mock-generation
 ---
 
 # /test

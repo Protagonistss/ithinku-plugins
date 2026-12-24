@@ -1,51 +1,28 @@
-<h1 align="center">✨ Vue Coder Plugin</h1>
+<h1 align="center">Vue Coder</h1>
 
 <p align="center">
-  <strong>专为 Vue.js 开发者打造的智能编程助手，支持 Vue 2/3 全版本最佳实践</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Plugin-Claude_Code-blueviolet.svg" alt="Claude Code Plugin">
-  <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Status">
+  <strong>先看项目是 Vue 2 还是 Vue 3，沿用现有写法和依赖。用户没要求时不迁移，也不新装库。</strong>
 </p>
 
 ---
 
-## 🚀 核心特性
+## 技能
 
-本插件深度适配 Vue 生态系统，针对不同版本提供定制化的架构建议与代码生成：
+| 模块 | 做什么 |
+|------|--------|
+| **[Vue 3 Best Practices](./skills/vue3-best-practices/SKILL.md)** | Vue 3 项目里写组件、Composable 和现有状态库。跟文件已有写法，项目还在用 Vuex 时不迁到 Pinia。 |
+| **[Vue 2 Best Practices](./skills/vue2-best-practices/SKILL.md)** | 维护 Vue 2 工程。保持 Options API 和 Vuex，不引入 Pinia 或 `<script setup>`，除非用户要求迁移。 |
 
-*   **Vue 3 (默认推荐)**：全面拥抱 **Composition API**、`<script setup>`、TypeScript 强类型支持、Pinia 状态管理及 Vite 构建工具。
-*   **Vue 2 (维护模式)**：针对遗留系统提供 **Options API** 规范化建议、Vuex 模块化重构以及 Mixins 的现代化替代方案。
+## 场景
 
-## 🛠️ 包含技能 (Skills)
+> “改一下这个用户资料组件。”
 
-### 1. Vue 3 Best Practices
-涵盖现代 Vue 开发的核心原则：
-*   **逻辑复用**：智能提取 Composables，告别面条代码。
-*   **响应式原理**：深度解析 `ref` vs `reactive` 的使用边界。
-*   **生态集成**：完美适配 Vue Router 4 和 VueUse 工具库。
+先看 `package.json` 里的 Vue 版本。Vue 2 保持当前文件写法，Vue 3 跟仓库已有的组件风格。
 
-### 2. Vue 2 Best Practices
-专注于传统模式的优化与迁移：
-*   **组件规范**：Options API 的属性排序与逻辑归类。
-*   **性能调优**：识别不必要的 Watcher 与计算属性瓶颈。
-*   **向后兼容**：提供平滑迁移至 Vue 3 的过渡代码建议。
+> “把这个 Vue 2 Mixin 重构成 Composable。”
 
-## 📖 使用指南
+只有用户明确要求迁移时才改。没要求时，继续在 Vue 2 的约束里整理。
 
-在对话中，Claude 会根据您的项目上下文（如 `package.json` 中的版本）自动切换策略。您也可以显式触发：
+## 技术栈
 
-> “使用 Vue 3 的 Script Setup 语法写一个通用的表单校验组件。”
-> “将这个复杂的 Vue 2 Mixin 重构为更易维护的 Vue 3 Composable。”
-> “帮我检查这个组件是否符合 Vue 3 的响应式最佳实践。”
-
-## 📦 推荐技术栈
-
-| 领域 | 推荐方案 |
-|------|----------|
-| **构建/开发** | Vite |
-| **状态管理** | Pinia (Vue 3) / Vuex 4 (Vue 2) |
-| **路由** | Vue Router |
-| **工具库** | VueUse |
-| **测试** | Vitest + Vue Test Utils |
+构建、状态、路由、工具库和测试都跟仓库现有依赖。项目里没有 Pinia、Vite、VueUse 或 Vitest 时，不要为了这个插件新增它们。

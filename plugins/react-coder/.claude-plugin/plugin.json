@@ -1,7 +1,7 @@
 {
   "name": "react-coder",
-  "version": "0.0.1",
-  "description": "专业的 React 代码生成工具，提供组件生成、代码优化和最佳实践建议",
+  "version": "0.1.0",
+  "description": "编写或修改 React 组件、Hooks、状态和数据请求。沿用项目已有的组件写法和依赖，不新装库，不把类组件改成函数组件。",
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"

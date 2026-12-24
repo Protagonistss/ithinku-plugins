@@ -1,7 +1,7 @@
 {
   "name": "vue-coder",
-  "version": "0.0.1",
-  "description": "专业的 Vue 代码生成工具，提供 Vue 2/3 双版本支持，包含组件生成、代码优化和最佳实践建议",
+  "version": "0.1.0",
+  "description": "编写或修改 Vue 组件。先看项目是 Vue 2 还是 Vue 3，沿用现有写法和依赖。用户没要求时不把 Vue 2 迁到 Vue 3，也不新装 Pinia 或 Vite。",
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"

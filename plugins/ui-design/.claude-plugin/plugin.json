@@ -1,7 +1,7 @@
 {
   "name": "ui-design",
-  "version": "0.0.1",
-  "description": "做出有完成度的产品界面：统一的间距、字号、颜色和状态。已有设计系统时沿用，用户没点名风格时不套用流行皮肤",
+  "version": "0.1.0",
+  "description": "做出有完成度的产品界面：统一的间距、字号、颜色和状态。已有设计系统时沿用，用户没点名风格时不套用流行皮肤。用户要求改界面时直接改，只问问题时只报告。",
   "author": {
     "name": "huangshan",
     "email": "protagonisths@gmail.com"

@@ -1,11 +1,10 @@
 /**
  * 示例 Pinia Store: useUserStore
- * 展示 Setup Store 的最佳实践
+ * 展示 Setup Store。会话只放在内存里，示例不把 token 写入 localStorage。
  */
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
-// 类型定义
 interface User {
   id: number
   name: string
@@ -18,61 +17,49 @@ interface LoginCredentials {
   password: string
 }
 
-// 模拟 API
-const mockApi = {
-  login: async (credentials: LoginCredentials): Promise<{ user: User; token: string }> => {
-    await new Promise(resolve => setTimeout(resolve, 1000))
+interface AuthApi {
+  login: (credentials: LoginCredentials) => Promise<{ user: User }>
+  logout: () => Promise<void>
+}
+
+// 示例用内存实现。落文件时换成项目已有的请求模块
+const memoryApi: AuthApi = {
+  async login(credentials) {
     return {
-      user: { id: 1, name: 'John Doe', email: credentials.email },
-      token: 'mock-jwt-token'
+      user: { id: 1, name: '示例用户', email: credentials.email }
     }
   },
-  logout: async () => {
-    await new Promise(resolve => setTimeout(resolve, 500))
+  async logout() {
+    return
   }
 }
 
-// SSR/测试环境下避免直接访问 localStorage
-const canUseStorage = () => typeof window !== 'undefined' && !!window.localStorage
-
 export const useUserStore = defineStore('user', () => {
-  // ========== State ==========
   const user = ref<User | null>(null)
-  const token = ref('')
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  // ========== Getters ==========
-  const isLoggedIn = computed(() => !!token.value)
-  
-  const displayName = computed(() => 
-    user.value?.name ?? 'Guest'
+  const isLoggedIn = computed(() => user.value !== null)
+
+  const displayName = computed(() =>
+    user.value?.name ?? '未登录'
   )
-  
+
   const userInitials = computed(() => {
-    if (!user.value?.name) return '?'
-    return user.value.name
-      .split(' ')
-      .map(n => n[0])
-      .join('')
-      .toUpperCase()
+    const name = user.value?.name?.trim()
+    if (!name) return '?'
+    return name.slice(0, 1).toUpperCase()
   })
 
-  // ========== Actions ==========
-  async function login(credentials: LoginCredentials) {
+  async function login(credentials: LoginCredentials, api: AuthApi = memoryApi) {
     loading.value = true
     error.value = null
-    
+
     try {
-      const res = await mockApi.login(credentials)
+      const res = await api.login(credentials)
       user.value = res.user
-      token.value = res.token
-      
-      // 持久化 token
-      if (canUseStorage()) {
-        localStorage.setItem('auth_token', res.token)
-      }
     } catch (e) {
+      user.value = null
       error.value = e instanceof Error ? e.message : '登录失败'
       throw e
     } finally {
@@ -80,45 +67,26 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  async function logout() {
+  async function logout(api: AuthApi = memoryApi) {
     loading.value = true
-    
+
     try {
-      await mockApi.logout()
+      await api.logout()
     } finally {
       user.value = null
-      token.value = ''
-      if (canUseStorage()) {
-        localStorage.removeItem('auth_token')
-      }
+      error.value = null
       loading.value = false
     }
   }
 
-  function initFromStorage() {
-    if (canUseStorage()) {
-      const savedToken = localStorage.getItem('auth_token')
-      if (savedToken) {
-        token.value = savedToken
-        // 这里应该调用 API 获取用户信息
-      }
-    }
-  }
-
-  // ========== 导出 ==========
   return {
-    // State
     user,
-    token,
     loading,
     error,
-    // Getters
     isLoggedIn,
     displayName,
     userInitials,
-    // Actions
     login,
-    logout,
-    initFromStorage
+    logout
   }
 })

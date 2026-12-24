@@ -1,6 +1,6 @@
 {
   "name": "code-review",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "审查代码里的缺陷、安全和性能问题并给出报告。先读代码再下结论，只报告能走通的问题，不打分，不修改代码。",
   "author": {
     "name": "huangshan",

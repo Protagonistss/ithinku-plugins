@@ -1,17 +1,15 @@
 <script setup lang="ts">
 /**
  * 递归树形组件示例
- * 展示：组件命名、递归组件、Props/Emits/Slots 最佳实践
+ * 展示：组件命名、递归组件、Props/Emits/Slots，以及键盘可操作的节点
  */
 import { computed } from 'vue'
 
-// ========== 组件命名 ==========
 // 本文件名不是 TreeNode.vue，模板里的递归标签才需要显式命名
 defineOptions({
   name: 'TreeNode'
 })
 
-// ========== 类型定义 ==========
 export interface TreeItem {
   id: string | number
   label: string
@@ -19,7 +17,6 @@ export interface TreeItem {
   disabled?: boolean
 }
 
-// ========== Props ==========
 const props = withDefaults(defineProps<{
   /** 树节点数据 */
   node: TreeItem
@@ -35,7 +32,6 @@ const props = withDefaults(defineProps<{
   expandedKeys: () => new Set()
 })
 
-// ========== Emits ==========
 const emit = defineEmits<{
   /** 节点选中事件 */
   select: [node: TreeItem]
@@ -43,16 +39,15 @@ const emit = defineEmits<{
   toggle: [nodeId: string | number, expanded: boolean]
 }>()
 
-// ========== Computed ==========
-const hasChildren = computed(() => 
-  props.node.children && props.node.children.length > 0
+const hasChildren = computed(() =>
+  Boolean(props.node.children && props.node.children.length > 0)
 )
 
-const isExpanded = computed(() => 
-  props.expandedKeys?.has(props.node.id)
+const isExpanded = computed(() =>
+  Boolean(props.expandedKeys?.has(props.node.id))
 )
 
-const isSelected = computed(() => 
+const isSelected = computed(() =>
   props.selectedKey === props.node.id
 )
 
@@ -60,18 +55,17 @@ const nodeStyle = computed(() => ({
   paddingLeft: `${props.depth * 16}px`
 }))
 
-// ========== Methods ==========
 function handleSelect() {
   if (props.node.disabled) return
   emit('select', props.node)
 }
 
 function handleToggle() {
-  if (!hasChildren.value) return
+  if (!hasChildren.value || props.node.disabled) return
   emit('toggle', props.node.id, !isExpanded.value)
 }
 
-// 转发子节点事件（保持事件冒泡）
+// 转发子节点事件
 function handleChildSelect(node: TreeItem) {
   emit('select', node)
 }
@@ -83,41 +77,42 @@ function handleChildToggle(nodeId: string | number, expanded: boolean) {
 
 <template>
   <div class="tree-node">
-    <!-- 当前节点 -->
     <div
-      :class="[
-        'node-content',
-        { 
-          selected: isSelected,
-          disabled: node.disabled,
-          expandable: hasChildren
-        }
-      ]"
+      class="node-row"
+      :class="{ selected: isSelected, disabled: node.disabled }"
       :style="nodeStyle"
-      @click="handleSelect"
     >
-      <!-- 展开/收起图标 -->
-      <span 
+      <!-- 展开按钮和选中按钮分开，避免把点击绑在没有键盘支持的节点上 -->
+      <button
         v-if="hasChildren"
-        class="toggle-icon"
-        @click.stop="handleToggle"
+        type="button"
+        class="toggle-button"
+        :aria-expanded="isExpanded"
+        :aria-label="isExpanded ? '收起' : '展开'"
+        :disabled="node.disabled"
+        @click="handleToggle"
       >
-        {{ isExpanded ? '▼' : '▶' }}
-      </span>
-      <span v-else class="toggle-placeholder" />
-      
-      <!-- 节点内容插槽 -->
-      <slot name="node" :node="node" :depth="depth">
-        <span class="node-label">{{ node.label }}</span>
-      </slot>
+        <span class="toggle-icon" aria-hidden="true" />
+      </button>
+      <span v-else class="toggle-placeholder" aria-hidden="true" />
+
+      <button
+        type="button"
+        class="node-button"
+        :aria-pressed="isSelected"
+        :disabled="node.disabled"
+        @click="handleSelect"
+      >
+        <slot name="node" :node="node" :depth="depth">
+          <span class="node-label">{{ node.label }}</span>
+        </slot>
+      </button>
     </div>
 
-    <!-- 递归渲染子节点 -->
-    <template v-if="hasChildren && isExpanded">
+    <div v-if="hasChildren && isExpanded" class="node-children">
       <!--
         文件名和递归标签不一致时，用 defineOptions({ name }) 对齐标签名。
         文件名本身是 TreeNode.vue 时不必再写 name。
-        depth + 1 用来控制缩进层级。
       -->
       <TreeNode
         v-for="child in node.children"
@@ -129,12 +124,11 @@ function handleChildToggle(nodeId: string | number, expanded: boolean) {
         @select="handleChildSelect"
         @toggle="handleChildToggle"
       >
-        <!-- 透传插槽给子节点 -->
         <template #node="slotProps">
           <slot name="node" v-bind="slotProps" />
         </template>
       </TreeNode>
-    </template>
+    </div>
   </div>
 </template>
 
@@ -143,30 +137,47 @@ function handleChildToggle(nodeId: string | number, expanded: boolean) {
   user-select: none;
 }
 
-.node-content {
+.node-row {
   display: flex;
   align-items: center;
-  padding: 6px 8px;
+  min-height: 32px;
+  padding: 4px 8px;
   border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-.node-content:hover:not(.disabled) {
-  background-color: #f5f5f5;
+.node-row:hover:not(.disabled) {
+  background-color: #f5f6f8;
 }
 
-.node-content.selected {
-  background-color: #e6f7ff;
-  color: #1890ff;
+.node-row.selected {
+  background-color: #e8eefc;
 }
 
-.node-content.disabled {
+.node-row.disabled {
   opacity: 0.5;
+}
+
+.toggle-button,
+.node-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toggle-button:disabled,
+.node-button:disabled {
   cursor: not-allowed;
 }
 
-.toggle-icon,
+.toggle-button:focus-visible,
+.node-button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.toggle-button,
 .toggle-placeholder {
   width: 16px;
   height: 16px;
@@ -174,12 +185,29 @@ function handleChildToggle(nodeId: string | number, expanded: boolean) {
   align-items: center;
   justify-content: center;
   margin-right: 4px;
-  font-size: 10px;
-  color: #999;
+  padding: 0;
 }
 
-.toggle-icon:hover {
-  color: #1890ff;
+.toggle-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent #4a5568;
+}
+
+.toggle-button[aria-expanded="true"] .toggle-icon {
+  border-width: 6px 4px 0 4px;
+  border-color: #4a5568 transparent transparent transparent;
+}
+
+.node-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0;
+  text-align: left;
 }
 
 .node-label {
